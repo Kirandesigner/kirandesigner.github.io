@@ -341,6 +341,94 @@
   .foot-bar button{justify-self:end;background:none;border:0;color:#fff;font-weight:700;min-height:44px;padding:8px 0 8px 4px}
   @media(max-width:720px){.hello-sec{padding:80px 0 0;margin-top:72px}.hello-sec .lede{font-size:17.5px}.foot-bar{grid-template-columns:1fr;gap:4px}.foot-bar span:nth-child(2){text-align:left}.foot-bar button{justify-self:start;padding-left:0}}
 
+  /* detailed project view */
+  .case{cursor:pointer}
+  .detail{display:none}
+  body.on-detail main{display:none}
+  body.on-detail .detail{display:block}
+  .detail{padding:148px 0 0;background-image:linear-gradient(rgba(33,64,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(33,64,255,.05) 1px,transparent 1px);background-size:88px 88px;background-position:center top}
+  .d-wrap{width:min(1020px,100% - 40px);margin-inline:auto}
+  .d-back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid var(--line);font-weight:700;font-size:15px}
+  .d-back:hover{background:var(--ink);color:#fff}
+  .d-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:56px 0 26px;font-size:15px;color:var(--muted)}
+  .d-eyebrow .num{color:var(--blue);font-weight:900;font-size:17px}
+  .d-eyebrow .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:var(--ink);color:#fff}
+  .d-eyebrow .status i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+  .d-title{font-size:clamp(46px,7.2vw,92px);font-weight:900;letter-spacing:-.035em;line-height:1.0;max-width:13ch}
+  .d-title .hl,.d-h2 .hl{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:.09em;text-underline-offset:.16em;text-decoration-skip-ink:auto}
+  .d-intro{font-size:clamp(20px,2.4vw,26px);line-height:1.55;color:#3d3d39;max-width:42ch;margin:38px 0 0}
+  .d-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px;border-top:2px solid var(--ink);margin-top:64px;padding-top:34px}
+  .d-meta h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800}
+  .d-meta p,.d-meta li{font-size:17px;line-height:1.55;color:#33332f}
+  .d-meta p{margin:0}
+  .d-meta ul{list-style:none;margin:0;padding:0}
+  .d-meta li{padding:3px 0}
+  .d-quote{font-style:italic;font-size:17.5px;color:var(--muted);margin:44px 0 84px}
+  .d-sec{border-top:1px solid var(--line);padding:88px 0 96px}
+  .d-sec-label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:800;margin:0 0 40px}
+  .d-sec-label b{color:var(--blue)}
+  .d-h2{font-size:clamp(38px,5.4vw,68px);font-weight:900;letter-spacing:-.035em;line-height:1.04;max-width:16ch}
+  .d-brief{background:var(--blue-soft);border-radius:24px;padding:36px 40px;font-size:clamp(19px,2.2vw,23px);line-height:1.55;max-width:840px;margin:48px 0 0}
+  .d-lists{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin-top:64px}
+  .d-lists>div{border-top:2px solid var(--ink);padding-top:24px}
+  .d-lists h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .d-lists .can h4{color:var(--blue)}
+  .d-lists ul{list-style:none;margin:0;padding:0}
+  .d-lists li{display:flex;gap:14px;align-items:baseline;font-size:18px;line-height:1.5;padding:14px 0;border-bottom:1px solid var(--line)}
+  .d-lists li::before{flex:none;font-weight:900;font-size:14px}
+  .d-lists .cant li::before{content:"✕";color:var(--faint)}
+  .d-lists .can li::before{content:"✓";color:var(--blue)}
+  .d-desc{font-size:clamp(19px,2.2vw,23px);line-height:1.58;color:#3d3d39;max-width:44ch;margin:36px 0 0}
+  .d-path-label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:800;margin:64px 0 30px}
+  .d-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 30px}
+  .d-step .phone{width:100%;max-width:292px;min-height:472px;margin-inline:auto;border:4px solid #141413;box-shadow:0 28px 56px rgba(17,17,16,.18)}
+  .d-cap{display:flex;gap:12px;align-items:baseline;max-width:292px;margin:20px auto 0;font-size:17.5px;font-weight:800;letter-spacing:-.02em}
+  .d-cap b{color:var(--blue);font-size:14px}
+  .d-edge-head{margin-top:110px}
+  .d-note{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 36px;margin-top:84px;max-width:840px}
+  .d-note h4{margin:0 0 12px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:800}
+  .d-note p{margin:0;font-size:18.5px;line-height:1.62;color:#3d3d39}
+  .d-full{background:var(--blue);color:#fff;border-radius:36px 36px 0 0;padding:104px 0 64px;position:relative;overflow:hidden}
+  .d-full::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:88px 88px}
+  .d-full .d-wrap{position:relative}
+  .d-full .d-h2{max-width:15ch}
+  .d-full .d-h2 .hl{text-decoration-color:#fff}
+  .d-full .lede{font-size:20px;line-height:1.6;opacity:.9;max-width:48ch;margin:30px 0 0}
+  .d-assets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+  .d-asset{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:26px;text-align:left;color:#fff;width:100%}
+  .d-asset:hover{background:rgba(255,255,255,.2)}
+  .d-asset .n{font-size:13px;font-weight:900;letter-spacing:.14em;opacity:.75}
+  .d-asset h3{font-size:23px;font-weight:800;margin:14px 0 8px}
+  .d-asset p{margin:0;font-size:15px;line-height:1.55;opacity:.85}
+  .d-next{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-top:1px solid rgba(255,255,255,.3);margin-top:72px;padding-top:40px}
+  .d-next small{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.75;margin-bottom:10px}
+  .d-next .next-title{font-size:clamp(26px,3.6vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+  .d-next .next-title:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+  .d-home-link{display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);font-weight:700;white-space:nowrap}
+  .d-home-link:hover{background:#fff;color:var(--blue)}
+  .d-foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.25);margin-top:56px;padding-top:26px;font-size:14px;opacity:.92}
+  @media(max-width:920px){
+    .d-phones{grid-template-columns:1fr 1fr}
+    .d-meta{grid-template-columns:1fr 1fr}
+    .d-assets{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .detail{padding-top:118px}
+    .d-wrap{width:calc(100% - 32px)}
+    .d-eyebrow{margin-top:40px}
+    .d-meta{grid-template-columns:1fr;gap:28px;margin-top:48px}
+    .d-quote{margin-bottom:60px}
+    .d-sec{padding:64px 0 72px}
+    .d-brief{padding:26px 24px}
+    .d-lists{grid-template-columns:1fr;gap:40px;margin-top:48px}
+    .d-phones{grid-template-columns:1fr;gap:44px}
+    .d-edge-head{margin-top:80px}
+    .d-note{padding:26px 24px;margin-top:64px}
+    .d-full{padding:76px 0 52px}
+    .d-next{grid-template-columns:1fr}
+    .d-home-link{justify-self:start}
+  }
+
   /* modal + toast */
   .overlay{position:fixed;inset:0;background:rgba(14,14,13,.62);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end;justify-content:center;padding:18px}
   .overlay.show{display:flex}
@@ -427,7 +515,7 @@
       </div>
 
       <!-- 01 -->
-      <article class="case blue reveal">
+      <article class="case blue reveal" data-project="1" title="Open the detailed case study">
         <div class="case-visual">
           <span class="anno" style="left:28px;top:30px">Why each step exists</span>
           <div class="phones">
@@ -458,13 +546,13 @@
           <h3>[Project one — a headline about the problem you solved]</h3>
           <p class="case-desc">[Add 2–3 lines: who this was for, what was broken or confusing, and how your design made it clearer, faster or kinder to use.]</p>
           <div class="flow"><span>Research</span><span class="arr">→</span><span>Define</span><span class="arr">→</span><span>Design</span><span class="arr">→</span><span>Test</span></div>
-          <button class="btn btn-white" type="button" data-case="0">Read the case study <span aria-hidden="true">→</span></button>
+          <a class="btn btn-white" href="#project-1">Read the case study <span aria-hidden="true">→</span></a>
           <p class="case-note">[Your role · Team · Year]</p>
         </div>
       </article>
 
       <!-- 02 -->
-      <article class="case black reveal">
+      <article class="case black reveal" data-project="2" title="Open the detailed case study">
         <div class="case-visual">
           <span class="anno" style="left:28px;top:30px">Guidance, not just data</span>
           <span class="anno right" style="right:28px;bottom:30px">One clear next step</span>
@@ -488,13 +576,13 @@
           <h3>[Project two — what did you help people understand or decide?]</h3>
           <p class="case-desc">[Add 2–3 lines about the insight behind this project: what users struggled with, what you learned, and the idea that shaped the final design.]</p>
           <div class="flow"><span>Insight</span><span class="arr">→</span><span>Structure</span><span class="arr">→</span><span>Guidance</span><span class="arr">→</span><span>Action</span></div>
-          <button class="btn btn-blue" type="button" data-case="1">Read the case study <span aria-hidden="true">→</span></button>
+          <a class="btn btn-blue" href="#project-2">Read the case study <span aria-hidden="true">→</span></a>
           <p class="case-note">★ [Mark a favourite, or note the outcome]</p>
         </div>
       </article>
 
       <!-- 03 -->
-      <article class="case blue reveal">
+      <article class="case blue reveal" data-project="3" title="Open the detailed case study">
         <div class="case-visual">
           <span class="anno" style="left:28px;top:30px">Answers you can act on</span>
           <div class="phones">
@@ -519,7 +607,7 @@
           <h3>[Project three — the question this project set out to answer]</h3>
           <p class="case-desc">[Add 2–3 lines on the interesting tension in this work: the trade-offs you weighed, the edge cases you designed for, and what you’d do next.]</p>
           <div class="flow"><span>Question</span><span class="arr">→</span><span>Explore</span><span class="arr">→</span><span>Prototype</span><span class="arr">→</span><span>Refine</span></div>
-          <button class="btn btn-white" type="button" data-case="2">Read the case study <span aria-hidden="true">→</span></button>
+          <a class="btn btn-white" href="#project-3">Read the case study <span aria-hidden="true">→</span></a>
           <p class="case-note">[Your role · Team · Year]</p>
         </div>
       </article>
@@ -730,21 +818,8 @@
   </section>
 </main>
 
-<!-- CASE STUDY SHEET -->
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet">
-    <button class="close" type="button" id="sheetClose" aria-label="Close case study">✕</button>
-    <p class="kicker" id="sheetKicker">Case study</p>
-    <h3 id="sheetTitle">[Project headline]</h3>
-    <div class="sheet-grid">
-      <div class="sheet-block"><h4>The problem</h4><p>[What was broken, confusing or missing? Who felt it, and how did you know? Add the evidence — research, data, support tickets.]</p></div>
-      <div class="sheet-block"><h4>My role</h4><p>[What you owned end-to-end, who you worked with, and the timeline. Be specific about your contribution vs. the team’s.]</p></div>
-      <div class="sheet-block"><h4>The process</h4><p>[How you explored, prototyped and tested. Show the messy middle — options you rejected and why.]</p></div>
-      <div class="sheet-block"><h4>The outcome</h4><p>[What shipped, what changed for users, and any numbers you can share. End with what you learned.]</p></div>
-    </div>
-    <button class="btn btn-blue" type="button" data-soon="Share this project’s details and the full case study will be written here.">Add this case study →</button>
-  </div>
-</div>
+<!-- DETAILED PROJECT VIEW (rendered per project, hash-routed: #project-1 … #project-3) -->
+<div class="detail" id="detailView" aria-label="Detailed case study"></div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -804,39 +879,262 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
   }
-  document.querySelectorAll("[data-soon]").forEach(function(el){
-    el.addEventListener("click", function(){ showToast(el.getAttribute("data-soon")); });
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-soon]");
+    if (el) showToast(el.getAttribute("data-soon"));
   });
 
-  /* case study sheet */
-  var cases = [
-    {kicker:"Case study 01 · [Category]", title:"[Project one — a headline about the problem you solved]"},
-    {kicker:"Case study 02 · [Category]", title:"[Project two — what did you help people understand or decide?]"},
-    {kicker:"Case study 03 · [Category]", title:"[Project three — the question this project set out to answer]"}
+  /* detailed project views — one per Selected work entry, hash-routed
+     (#project-1 … #project-3) so browser Back works and the single-file
+     export keeps working. Replace the bracketed placeholders with the
+     real project story. */
+  var projects = [
+    {
+      num: "01",
+      category: "[Category · e.g. Onboarding · Mobile app]",
+      status: "[Project status]",
+      title: "[Project one — the <span class=\"hl\">problem</span> you solved, in one line.]",
+      plainTitle: "Project one — case study",
+      intro: "[Two or three lines: who this was for, where people were getting stuck, and what you changed so more of them could finish with confidence.]",
+      intent: "[The change you set out to make — e.g. help new users reach their first success without asking for help.]",
+      metrics: ["[Metric one — e.g. completion rate]", "[Metric two — e.g. drop-off at the key step]", "[Metric three — e.g. time to first value]"],
+      shows: "[What this project proves about you — e.g. how you turn a confusing first run into a guided, honest flow.]",
+      role: "[Your role — what you owned end-to-end]",
+      team: "[Team — PM, engineers, researchers…]",
+      year: "[Year · Timeline]",
+      quote: "“[A line of context — where this project came from, e.g. a client brief, a cohort project, or work you shipped.]”",
+      askHead: "[The constraint that <span class=\"hl\">shaped</span> this project.]",
+      brief: "[The brief, in plain words: what you were asked to fix, who felt the problem, and how you knew — research, data, support tickets, or watching real people try.]",
+      cant: ["[What was fixed — e.g. pricing or policy]", "[What the product had to keep]", "[What engineering couldn’t change in time]", "[Anything outside your control]"],
+      can: ["[What you could change — e.g. the words]", "[The order things are shown in]", "[Anything of that nature]"],
+      outcomeHead: "It starts with “[your key moment].”",
+      outcomeDesc: "[Walk through the new experience in two or three lines: what the person does first, what the product explains back, and how they reach the end knowing what happens next.]",
+      happyLabel: "Happy path · [when everything goes smoothly]",
+      happy: [
+        {cap:"[First step — the welcome]", title:"Welcome in.", sub:"[What this screen promises, in one line.]", rows:[["Why we ask","Explained upfront"],["Time needed","About 2 minutes"]], cta:"Get started"},
+        {cap:"[Second step — the setup]", title:"Let’s set up your account", sub:"We’ll explain every step as we go.", rows:[["Your name",""],["Email address",""]], cta:"Continue"},
+        {cap:"[Third step — make it theirs]", title:"Make it yours", sub:"[The one choice that personalises the rest.]", rows:[["Your goal","[Selected]"],["Reminders","On"]], cta:"Looks good"},
+        {cap:"[Final step — the payoff]", title:"You’re all set.", sub:"Your account is ready. Here’s what to do first.", rows:[["Account","Active"],["Next step","Explore →"]], cta:"Start exploring"}
+      ],
+      edgeHead: "“[The messy real-world case]” wasn’t covered. So I <span class=\"hl\">designed for it.</span>",
+      edgeLabel: "Edge case · [when the happy path breaks]",
+      edge: [
+        {cap:"[Where it goes wrong]", title:"Something’s missing", sub:"[What the person sees when information is incomplete.]", rows:[["Missing","[One detail]"],["Progress","Saved"]], cta:"Fix it now"},
+        {cap:"[A few quick questions]", title:"Two quick questions", sub:"[Only what’s needed — nothing more.]", rows:[["Question one","[Choice]"],["Question two","[Choice]"]], cta:"Continue"},
+        {cap:"[Confirm before continuing]", title:"Here’s what we have", sub:"Check it once — edit anything that’s off.", rows:[["Your answers","Confirmed"],["Progress","Restored"]], cta:"That’s right"},
+        {cap:"[Back on track]", title:"You’re all set.", sub:"[The same payoff, reached the longer way.]", rows:[["Account","Active"],["Next step","Explore →"]], cta:"Start exploring"}
+      ],
+      note: "[Feedback, results and the honest next step: who reviewed or tested this, what changed because of it, what you can’t claim yet, and what you’d measure or try next.]",
+      fullHead: "The full story has the <span class=\"hl\">journey map,</span> the iterations and a working prototype.",
+      fullLede: "[Pain points, dropped ideas, feedback — and both paths, ready to click through.]"
+    },
+    {
+      num: "02",
+      category: "[Category · e.g. Dashboard · Product thinking]",
+      status: "[Project status]",
+      title: "[Project two — what you helped people <span class=\"hl\">understand</span> or decide.]",
+      plainTitle: "Project two — case study",
+      intro: "[Two or three lines: the numbers people were drowning in, the decision they actually had to make, and how your design turned data into one clear next step.]",
+      intent: "[The change you set out to make — e.g. help people see where they stand and what needs attention first.]",
+      metrics: ["[Metric one — e.g. weekly active reviewers]", "[Metric two — e.g. actions taken from the overview]", "[Metric three — e.g. support questions avoided]"],
+      shows: "[What this project proves about you — e.g. how you structure information so guidance comes before raw data.]",
+      role: "[Your role — what you owned end-to-end]",
+      team: "[Team — PM, engineers, data…]",
+      year: "[Year · Timeline]",
+      quote: "“[A line of context — where this project came from, and why it mattered then.]”",
+      askHead: "[The constraint that <span class=\"hl\">shaped</span> this project.]",
+      brief: "[The brief, in plain words: what people couldn’t make sense of, how you found out, and what a good outcome would look like for them — not just for the business.]",
+      cant: ["[What was fixed — e.g. the underlying data]", "[What had to stay for compliance]", "[What other teams owned]", "[Anything outside your control]"],
+      can: ["[What you could change — e.g. hierarchy]", "[What gets explained, and when]", "[Anything of that nature]"],
+      outcomeHead: "It starts with “[your key number].”",
+      outcomeDesc: "[Walk through the new experience: the one figure people see first, what it already accounts for, and how the detail sits one tap away instead of all at once.]",
+      happyLabel: "Happy path · [a normal week, at a glance]",
+      happy: [
+        {cap:"[First step — the overview]", title:"Your overview", sub:"This week, after everything already planned.", rows:[["Upcoming","3 items"],["Goal progress","64%"]], cta:"Review details"},
+        {cap:"[Second step — what changed]", title:"What changed", sub:"[Only the movement that matters, explained.]", rows:[["Since last week","↑ 12%"],["Biggest change","[Item]"]], cta:"See why"},
+        {cap:"[Third step — needs attention]", title:"Needs attention", sub:"[One thing, with the reason it can’t wait.]", rows:[["Due","[Date]"],["Impact","[Explained]"]], cta:"Handle it"},
+        {cap:"[Final step — done, calmly]", title:"All caught up.", sub:"[Confirmation that nothing else needs them.]", rows:[["Status","On track"],["Next check","Next week"]], cta:"Done"}
+      ],
+      edgeHead: "“[The confusing case]” broke the overview. So I <span class=\"hl\">explained it.</span>",
+      edgeLabel: "Edge case · [when the numbers look wrong]",
+      edge: [
+        {cap:"[Where it goes wrong]", title:"This looks off", sub:"[The moment people stop trusting the screen.]", rows:[["Expected","[Figure]"],["Shown","[Figure]"]], cta:"Why the difference?"},
+        {cap:"[The explanation]", title:"Here’s why", sub:"[The two or three causes, in plain words.]", rows:[["Cause one","[Amount]"],["Cause two","[Amount]"]], cta:"Got it"},
+        {cap:"[Check the detail]", title:"The full breakdown", sub:"Every item, in the order it happened.", rows:[["Items","[Count]"],["Total","[Figure]"]], cta:"Back to overview"},
+        {cap:"[Trust restored]", title:"All caught up.", sub:"[The same calm ending, now believed.]", rows:[["Status","On track"],["Next check","Next week"]], cta:"Done"}
+      ],
+      note: "[Feedback, results and the honest next step: who reviewed or tested this, what changed because of it, what you can’t claim yet, and what you’d measure or try next.]",
+      fullHead: "The full story has the <span class=\"hl\">journey map,</span> the iterations and a working prototype.",
+      fullLede: "[Pain points, dropped ideas, feedback — and both paths, ready to click through.]"
+    },
+    {
+      num: "03",
+      category: "[Category · e.g. AI product · Conversational UX]",
+      status: "[Project status]",
+      title: "[Project three — the <span class=\"hl\">question</span> this project set out to answer.]",
+      plainTitle: "Project three — case study",
+      intro: "[Two or three lines: the question people kept asking, why a chat box alone wasn’t the answer, and how your design made every answer something they could act on.]",
+      intent: "[The change you set out to make — e.g. let people ask in their own words and trust what comes back.]",
+      metrics: ["[Metric one — e.g. questions answered in-app]", "[Metric two — e.g. follow-up actions taken]", "[Metric three — e.g. answers rated helpful]"],
+      shows: "[What this project proves about you — e.g. how you design for uncertainty, edge cases and trust.]",
+      role: "[Your role — what you owned end-to-end]",
+      team: "[Team — PM, engineers, ML…]",
+      year: "[Year · Timeline]",
+      quote: "“[A line of context — where this project came from, and what made it interesting.]”",
+      askHead: "[The constraint that <span class=\"hl\">shaped</span> this project.]",
+      brief: "[The brief, in plain words: the tension you had to design through — speed vs. accuracy, freedom vs. guidance — and how you knew it mattered to real people.]",
+      cant: ["[What was fixed — e.g. model behaviour]", "[What the data couldn’t support yet]", "[What had to stay for safety]", "[Anything outside your control]"],
+      can: ["[What you could change — e.g. how answers are framed]", "[When to ask a clarifying question]", "[Anything of that nature]"],
+      outcomeHead: "It starts with “[your first question].”",
+      outcomeDesc: "[Walk through the new experience: how a person asks, how the answer shows its working, and how the next action is always one tap away.]",
+      happyLabel: "Happy path · [the question is clear]",
+      happy: [
+        {cap:"[First step — ask anything]", title:"Ask anything", sub:"[In your own words — no menus to learn.]", rows:[["Try","[Example question]"],["Try","[Example question]"]], cta:"Ask"},
+        {cap:"[Second step — the answer]", title:"Here’s your answer", sub:"[The headline figure, with its source.]", rows:[["Summary","This month"],["Change","↑ 12%"]], cta:"See details"},
+        {cap:"[Third step — act on it]", title:"Want to act on this?", sub:"[The sensible next step, offered — not pushed.]", rows:[["Suggested","[Action]"],["Effort","One tap"]], cta:"Do it"},
+        {cap:"[Final step — confirmed]", title:"Done.", sub:"[Confirmation, and an open door to ask more.]", rows:[["Status","Saved"],["Next","Ask anything"]], cta:"Ask another"}
+      ],
+      edgeHead: "“[The vague question]” wasn’t enough. So it <span class=\"hl\">asks back.</span>",
+      edgeLabel: "Edge case · [when the question is too thin]",
+      edge: [
+        {cap:"[Where it goes wrong]", title:"“[Vague question]”", sub:"[Not enough to answer well — yet.]", rows:[["Understood","Partly"],["Missing","[One detail]"]], cta:"Help me narrow it"},
+        {cap:"[A few quick questions]", title:"Two quick questions", sub:"[Only what changes the answer.]", rows:[["Question one","[Choice]"],["Question two","[Choice]"]], cta:"Continue"},
+        {cap:"[Confirm the request]", title:"Here’s what you asked", sub:"Check it once — edit anything that’s off.", rows:[["Your request","Confirmed"],["Scope","[Set]"]], cta:"That’s right"},
+        {cap:"[Then the answer]", title:"Here’s your answer", sub:"[The same quality answer, reached honestly.]", rows:[["Summary","Ready"],["Change","Explained"]], cta:"See details"}
+      ],
+      note: "[Feedback, results and the honest next step: who reviewed or tested this, what changed because of it, what you can’t claim yet, and what you’d measure or try next.]",
+      fullHead: "The full story has the <span class=\"hl\">journey map,</span> the iterations and a working prototype.",
+      fullLede: "[Pain points, dropped ideas, feedback — and both paths, ready to click through.]"
+    }
   ];
-  var overlay = document.getElementById("overlay");
-  var lastFocus = null;
-  function openSheet(idx){
-    lastFocus = document.activeElement;
-    document.getElementById("sheetKicker").textContent = cases[idx].kicker;
-    document.getElementById("sheetTitle").textContent = cases[idx].title;
-    overlay.classList.add("show");
-    document.body.style.overflow = "hidden";
-    document.getElementById("sheetClose").focus();
+
+  function phoneHTML(step, idx, label) {
+    var rows = step.rows.map(function(r){
+      return "<div class=\"p-row\"><b>" + r[0] + "</b><span>" + r[1] + "</span></div>";
+    }).join("");
+    return "<div class=\"d-step\">" +
+      "<div class=\"phone\">" +
+        "<p class=\"p-step\">" + label + " · Step " + (idx + 1) + " of 4</p>" +
+        "<div class=\"p-bar\"><i style=\"width:" + ((idx + 1) * 25) + "%\"></i></div>" +
+        "<p class=\"p-title\">" + step.title + "</p>" +
+        "<p class=\"p-sub\">" + step.sub + "</p>" + rows +
+        "<div class=\"p-cta blue\">" + step.cta + "</div>" +
+      "</div>" +
+      "<p class=\"d-cap\"><b>0" + (idx + 1) + "</b><span>" + step.cap + "</span></p>" +
+    "</div>";
   }
-  function closeSheet(){
-    overlay.classList.remove("show");
-    document.body.style.overflow = "";
-    if (lastFocus) lastFocus.focus();
+
+  function listHTML(items) {
+    return "<ul>" + items.map(function(i){ return "<li>" + i + "</li>"; }).join("") + "</ul>";
   }
-  document.querySelectorAll("[data-case]").forEach(function(btn){
-    btn.addEventListener("click", function(){ openSheet(parseInt(btn.getAttribute("data-case"), 10)); });
+
+  var detailView = document.getElementById("detailView");
+  function renderProject(idx) {
+    var p = projects[idx];
+    var next = projects[(idx + 1) % projects.length];
+    var nextIdx = (idx + 1) % projects.length;
+    detailView.innerHTML =
+      "<div class=\"d-wrap\">" +
+        "<a class=\"d-back\" href=\"#work\">← Back to selected work</a>" +
+        "<p class=\"d-eyebrow\"><span class=\"num\">" + p.num + "</span><span>" + p.category + "</span><span class=\"status\"><i></i>" + p.status + "</span></p>" +
+        "<h1 class=\"d-title\">" + p.title + "</h1>" +
+        "<p class=\"d-intro\">" + p.intro + "</p>" +
+        "<div class=\"d-meta\">" +
+          "<div><h4>Intent</h4><p>" + p.intent + "</p></div>" +
+          "<div><h4>Metrics I designed for</h4>" + listHTML(p.metrics) + "</div>" +
+          "<div><h4>What this shows</h4><p>" + p.shows + "</p></div>" +
+          "<div><h4>My role</h4><p>" + p.role + "</p></div>" +
+          "<div><h4>Team</h4><p>" + p.team + "</p></div>" +
+          "<div><h4>Year</h4><p>" + p.year + "</p></div>" +
+        "</div>" +
+        "<p class=\"d-quote\">" + p.quote + "</p>" +
+        "<section class=\"d-sec\">" +
+          "<p class=\"d-sec-label\"><b>01</b> · The ask</p>" +
+          "<h2 class=\"d-h2\">" + p.askHead + "</h2>" +
+          "<p class=\"d-brief\">" + p.brief + "</p>" +
+          "<div class=\"d-lists\">" +
+            "<div class=\"cant\"><h4>I couldn’t change</h4>" + listHTML(p.cant) + "</div>" +
+            "<div class=\"can\"><h4>I could change</h4>" + listHTML(p.can) + "</div>" +
+          "</div>" +
+        "</section>" +
+        "<section class=\"d-sec\">" +
+          "<p class=\"d-sec-label\"><b>02</b> · The outcome</p>" +
+          "<h2 class=\"d-h2\">" + p.outcomeHead + "</h2>" +
+          "<p class=\"d-desc\">" + p.outcomeDesc + "</p>" +
+          "<p class=\"d-path-label\">" + p.happyLabel + "</p>" +
+          "<div class=\"d-phones\">" + p.happy.map(function(s, i){ return phoneHTML(s, i, "Happy path"); }).join("") + "</div>" +
+          "<h2 class=\"d-h2 d-edge-head\">" + p.edgeHead + "</h2>" +
+          "<p class=\"d-path-label\">" + p.edgeLabel + "</p>" +
+          "<div class=\"d-phones\">" + p.edge.map(function(s, i){ return phoneHTML(s, i, "Edge case"); }).join("") + "</div>" +
+          "<div class=\"d-note\"><h4>Feedback, results &amp; next step</h4><p>" + p.note + "</p></div>" +
+        "</section>" +
+      "</div>" +
+      "<section class=\"d-full\"><div class=\"d-wrap\">" +
+        "<p class=\"d-sec-label\" style=\"color:rgba(255,255,255,.75)\"><b style=\"color:#fff\">03</b> · The full story</p>" +
+        "<h2 class=\"d-h2\">" + p.fullHead + "</h2>" +
+        "<p class=\"lede\">" + p.fullLede + "</p>" +
+        "<div class=\"d-assets\">" +
+          "<button class=\"d-asset\" type=\"button\" data-soon=\"Add this project’s journey map link here.\"><span class=\"n\">01</span><h3>Journey map</h3><p>[Where people struggled, step by step — link your board here.]</p></button>" +
+          "<button class=\"d-asset\" type=\"button\" data-soon=\"Add this project’s iterations link here.\"><span class=\"n\">02</span><h3>Iterations</h3><p>[The versions you dropped, and what each one taught you.]</p></button>" +
+          "<button class=\"d-asset\" type=\"button\" data-soon=\"Add this project’s prototype link here.\"><span class=\"n\">03</span><h3>Working prototype</h3><p>[Both paths, clickable — link your Figma prototype here.]</p></button>" +
+        "</div>" +
+        "<div class=\"d-next\">" +
+          "<div><small>Next project · " + next.num + "</small><a class=\"next-title\" href=\"#project-" + (nextIdx + 1) + "\">" + next.title + " →</a></div>" +
+          "<a class=\"d-home-link\" href=\"#top\">Back to home ↑</a>" +
+        "</div>" +
+        "<div class=\"d-foot\"><span>© 2026 Kiran · Product Designer</span><span>[Add a note on affiliation or context, if this was concept work.]</span></div>" +
+      "</div></section>";
+  }
+
+  /* hash routing: #project-N opens the detailed view; section hashes
+     (#work, #about…) show the home page and scroll to that section. */
+  var homeScroll = 0, onDetail = false;
+  function jump(y) {
+    var root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo({top: y, left: 0, behavior: "instant"});
+    requestAnimationFrame(function(){ root.style.scrollBehavior = ""; });
+  }
+  function route() {
+    var hash = window.location.hash;
+    var m = hash.match(/^#project-([123])$/);
+    if (m) {
+      if (!onDetail) homeScroll = window.scrollY;
+      onDetail = true;
+      renderProject(parseInt(m[1], 10) - 1);
+      document.body.classList.add("on-detail");
+      document.title = projects[parseInt(m[1], 10) - 1].plainTitle + " · Kiran — Product Designer";
+      jump(0);
+    } else {
+      var wasDetail = onDetail;
+      onDetail = false;
+      document.body.classList.remove("on-detail");
+      document.title = "Kiran — Product Designer";
+      if (hash && hash !== "#top") {
+        var target = document.getElementById(hash.slice(1));
+        if (target) {
+          if (wasDetail) jump(target.getBoundingClientRect().top + window.scrollY - 84);
+          else target.scrollIntoView();
+          onScroll();
+          return;
+        }
+      }
+      if (wasDetail && !hash && homeScroll) jump(homeScroll);
+      else if (hash === "#top" && wasDetail) jump(0);
+    }
+    onScroll();
+  }
+  window.addEventListener("hashchange", route);
+
+  /* whole case card opens its detailed project */
+  document.querySelectorAll("[data-project]").forEach(function(card){
+    card.addEventListener("click", function(e){
+      if (e.target.closest("a,button")) return;
+      window.location.hash = "project-" + card.getAttribute("data-project");
+    });
   });
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
-  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && overlay.classList.contains("show")) closeSheet();
-  });
+
+  route();
 
   /* off-the-clock cards */
   document.querySelectorAll(".off-card").forEach(function(card){
