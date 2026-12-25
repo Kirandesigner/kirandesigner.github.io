@@ -87,10 +87,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deep .eyebrow{color:var(--blue-lt)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;padding-top:96px;overflow:hidden}
+.hero{position:relative;z-index:2;min-height:100svh;padding-top:96px;overflow:hidden}
+/* clip sideways only: the swinging ID card must never be cut off at the
+   hero's bottom edge — it hangs over the next section instead */
+@supports(overflow:clip){.hero{overflow-x:clip;overflow-y:visible}}
+#work{position:relative;z-index:1}
 .hero .bgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(31,75,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent);mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000,transparent)}
 .hero-grid{position:relative;display:grid;gap:24px;min-height:calc(100svh - 96px)}
-@media(min-width:1000px){.hero-grid{grid-template-columns:repeat(12,1fr)}.hero-copy{grid-column:1/span 7;align-self:center;padding-bottom:16px}.lanyard{grid-column:8/span 5}}
+/* 820px floor: strap (≤222px) + 555px card, rotated to its widest swing,
+   bottoms out ≈793px from the hero top — the floor keeps the whole card
+   plus its shadow inside the hero on shorter screens too */
+@media(min-width:1000px){.hero{min-height:max(100svh,820px)}.hero-grid{grid-template-columns:repeat(12,1fr);min-height:calc(max(100svh,820px) - 96px)}.hero-copy{grid-column:1/span 7;align-self:center;padding-bottom:16px}.lanyard{grid-column:8/span 5}}
 .metaline{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:28px;font:500 14.5px var(--text);color:var(--muted)}
 .metaline b{font-weight:600;color:var(--ink)}
 .metaline i{font-style:normal;color:var(--blue);font-weight:600}
@@ -119,16 +126,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .txtlink:hover{color:var(--blue)}
 
 /* lanyard ID card */
-.lanyard{position:relative;min-height:640px;touch-action:none}
+.lanyard{position:relative;z-index:3;min-height:640px}
 @media(max-width:999px){.lanyard{min-height:540px;margin-top:72px}}
 .swing{position:absolute;left:50%;top:-96px;width:100%;transform:translateX(-50%);transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;will-change:transform}
 .strap{width:36px;height:clamp(140px,calc(100svh - 525px),222px);flex:none;background:var(--blue);border-radius:0 0 4px 4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .strap span{writing-mode:vertical-rl;font:700 9px var(--text);letter-spacing:.3em;color:rgba(255,255,255,.88);white-space:nowrap}
-.idcard{position:relative;width:min(370px,86%);aspect-ratio:2/3;margin-top:-6px;flex:none;cursor:grab;perspective:1400px;user-select:none;-webkit-user-select:none}
+/* drop shadow lives on the card box, not the faces: a turned-away face's
+   shadow paints as square grey corners behind the flipped card */
+.idcard{position:relative;width:min(370px,86%);aspect-ratio:2/3;margin-top:-6px;flex:none;cursor:grab;perspective:1400px;border-radius:24px;box-shadow:0 16px 32px -14px rgba(11,11,12,.22);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 .idcard:active{cursor:grabbing}
 .flipper{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
 .idcard.flipped .flipper{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(11,11,12,.07),0 16px 32px -14px rgba(11,11,12,.22);display:flex;flex-direction:column;padding:22px 24px 24px}
+.face{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(11,11,12,.07);display:flex;flex-direction:column;padding:22px 24px 24px}
 .face.front{background:var(--paper)}
 .face.back{background:var(--blue);color:#fff;transform:rotateY(180deg)}
 .clip{position:absolute;left:50%;top:-13px;width:40px;height:26px;transform:translateX(-50%);border-radius:8px;background:linear-gradient(#d9d9dc,#a8a8ad);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);z-index:2}
@@ -1085,61 +1094,100 @@ if (helloBtn && finePointer && !reduced) {
   helloBtn.addEventListener("mouseleave", function(){ helloBtn.style.transform = ""; });
 }
 
-/* lanyard physics: pendulum swing + drag + flip */
+/* lanyard physics: pendulum swing + drag + flip.
+   One rAF loop owns every transform write; pointermove only records the
+   target angle (no layout reads, no DOM writes), so dragging stays on the
+   compositor and never thrashes layout. */
 var lanyard = document.getElementById("lanyard"),
     swing = document.getElementById("swing"),
     idcard = document.getElementById("idcard"),
     dragHint = document.getElementById("dragHint");
-var theta = reduced ? 0 : 0.14, omega = 0, dragging = false, dragMoved = 0, lastAngle = 0, lastT = 0;
-function anchorPoint(){
-  var r = lanyard.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top - 96 };
-}
+var theta = reduced ? 0 : 0.14, omega = 0, dragging = false,
+    targetTheta = theta, grabOffset = 0, dragMoved = 0,
+    anchorDoc = null, rafId = null, lastFrame = 0, heroVisible = true;
 function applySwing(){
-  swing.style.transform = "translateX(-50%) rotate(" + (theta * 180 / Math.PI) + "deg)";
+  /* translateX, not translate3d: a 3d transform here flattens the card's
+     preserve-3d flip and leaves square corners behind the flipped face */
+  swing.style.transform = "translateX(-50%) rotate(" + (theta * 180 / Math.PI).toFixed(3) + "deg)";
+}
+function swingSettled(){
+  return Math.abs(theta) < 0.0035 && Math.abs(omega) < 0.012;
+}
+function physics(now){
+  rafId = null;
+  var dt = Math.min(0.032, Math.max(0.001, (now - lastFrame) / 1000));
+  lastFrame = now;
+  if (dragging) {
+    /* frame-rate independent smoothing toward the pointer's angle */
+    var prev = theta;
+    theta += (targetTheta - theta) * (1 - Math.exp(-dt * 20));
+    omega += ((theta - prev) / dt - omega) * 0.45; /* smoothed release velocity */
+    applySwing();
+  } else if (!reduced) {
+    var accel = -9.8 / 0.9 * Math.sin(theta) - 0.55 * omega;
+    omega += accel * dt; theta += omega * dt;
+    if (swingSettled()) { theta = 0; omega = 0; applySwing(); return; }
+    applySwing();
+  } else {
+    return;
+  }
+  if (heroVisible || dragging) rafId = requestAnimationFrame(physics);
+}
+function startSwing(){
+  if (rafId === null) { lastFrame = performance.now(); rafId = requestAnimationFrame(physics); }
 }
 applySwing();
-if (!reduced) {
-  var lastFrame = performance.now();
-  var physics = function(now){
-    var dt = Math.min(0.032, (now - lastFrame) / 1000); lastFrame = now;
-    if (!dragging) {
-      var accel = -9.8 / 0.9 * Math.sin(theta) - 0.55 * omega;
-      omega += accel * dt; theta += omega * dt;
-      applySwing();
-    }
-    requestAnimationFrame(physics);
-  };
-  requestAnimationFrame(physics);
+if (!reduced) startSwing();
+/* don't repaint the card while the hero is scrolled out of view */
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(function(entries){
+    heroVisible = entries[0].isIntersecting;
+    if (heroVisible && !reduced && !swingSettled()) startSwing();
+  }).observe(lanyard);
+}
+function pointerAngle(e){
+  /* anchor cached in document coords at drag start; scroll offsets are
+     cheap reads, unlike getBoundingClientRect() on every move */
+  var ax = anchorDoc.x - window.scrollX, ay = anchorDoc.y - window.scrollY;
+  return Math.atan2(e.clientX - ax, e.clientY - ay);
 }
 idcard.addEventListener("pointerdown", function(e){
   if (e.target.closest("button")) return;
+  e.preventDefault();
+  var r = lanyard.getBoundingClientRect(); /* the one layout read per drag */
+  anchorDoc = { x: r.left + r.width / 2 + window.scrollX, y: r.top - 96 + window.scrollY };
   dragging = true; dragMoved = 0; omega = 0;
-  var a = anchorPoint();
-  lastAngle = Math.atan2(e.clientX - a.x, e.clientY - a.y);
-  lastT = performance.now();
-  idcard.setPointerCapture(e.pointerId);
+  /* keep the grabbed point under the pointer — no snap to the pointer angle */
+  grabOffset = theta - pointerAngle(e);
+  targetTheta = theta;
+  try { idcard.setPointerCapture(e.pointerId); } catch(err){}
   dragHint.classList.add("hide");
+  startSwing();
 });
 idcard.addEventListener("pointermove", function(e){
   if (!dragging) return;
-  var a = anchorPoint();
-  var ang = Math.atan2(e.clientX - a.x, e.clientY - a.y);
+  var ev = e;
+  if (e.getCoalescedEvents) {
+    var coalesced = e.getCoalescedEvents();
+    if (coalesced.length) ev = coalesced[coalesced.length - 1];
+  }
+  var ang = pointerAngle(ev) + grabOffset;
   ang = Math.max(-0.85, Math.min(0.85, ang));
-  var now = performance.now(), dt = Math.max(1, now - lastT) / 1000;
-  omega = (ang - lastAngle) / dt;
-  dragMoved += Math.abs(ang - theta);
-  theta = ang; lastAngle = ang; lastT = now;
-  applySwing();
+  dragMoved += Math.abs(ang - targetTheta);
+  targetTheta = ang;
 });
-function endDrag(e){
+function endDrag(flip){
   if (!dragging) return;
   dragging = false;
-  omega = Math.max(-4, Math.min(4, omega * 0.85));
-  if (dragMoved < 0.02) idcard.classList.toggle("flipped");
+  if (reduced) { theta = targetTheta; applySwing(); }
+  else {
+    omega = Math.max(-4, Math.min(4, omega * 0.9));
+    startSwing();
+  }
+  if (flip && dragMoved < 0.02) idcard.classList.toggle("flipped");
 }
-idcard.addEventListener("pointerup", endDrag);
-idcard.addEventListener("pointercancel", function(){ dragging = false; });
+idcard.addEventListener("pointerup", function(){ endDrag(true); });
+idcard.addEventListener("pointercancel", function(){ endDrag(false); });
 idcard.addEventListener("keydown", function(e){
   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); idcard.classList.toggle("flipped"); }
 });
