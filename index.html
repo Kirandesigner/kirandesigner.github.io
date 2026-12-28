@@ -89,12 +89,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .eyebrow.in::before{width:44px}
 .deep .eyebrow{color:var(--blue-lt)}
 
-/* ---------- hero: full-canvas Figma board ---------- */
-.hero{position:relative;z-index:2;min-height:100svh;padding:104px 0 72px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
-  background-color:#F7F5EF;
-  background-image:linear-gradient(rgba(31,75,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.055) 1px,transparent 1px),linear-gradient(rgba(31,75,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.035) 1px,transparent 1px);
+/* ---------- hero: minimal, three stickies ---------- */
+.hero{position:relative;z-index:2;min-height:880px;padding:112px 0 64px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  background-color:#F8F7F2;
+  background-image:linear-gradient(rgba(31,75,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.04) 1px,transparent 1px),linear-gradient(rgba(31,75,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.022) 1px,transparent 1px);
   background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-@media(min-width:1000px){.hero{min-height:max(100svh,1080px);padding-bottom:56px}}
+@media(min-width:1101px){.hero{min-height:940px}}
 .hero-copy{position:relative;z-index:2;pointer-events:none}
 .hero-copy a,.hero-copy button{pointer-events:auto}
 .metaline{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:9px 18px;border:1.5px solid rgba(11,11,12,.75);border-radius:999px;background:rgba(255,255,255,.55);font:500 13.5px var(--text);color:var(--muted)}
@@ -131,70 +131,42 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn .arr{transition:transform .5s var(--ease)}.btn:hover .arr{transform:translateX(4px)}
 .txtlink{display:inline-flex;align-items:center;min-height:44px;margin-left:6px;padding:10px 4px;font:600 15px var(--text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 .txtlink:hover{color:var(--blue)}
-/* handwritten annotations */
-.anno-hand{position:absolute;z-index:3;pointer-events:none;font:700 27px/1.15 "Caveat",cursive;color:var(--blue);transform:rotate(-3deg)}
-.anno-hand svg{display:block;width:64px;height:34px;margin-top:2px}
-.anno-hand path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.anno-move{right:4.5%;bottom:12.5%}
-/* draggable pieces across the whole hero */
+/* draggable pieces: three stickies + Kiran's cursor, kept clear of the copy */
 .drag{position:absolute;z-index:6;cursor:grab;touch-action:none;will-change:transform;transition:box-shadow .25s var(--ease),filter .25s var(--ease)}
 .drag:active{cursor:grabbing}
 .drag:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .drag.dragging{filter:drop-shadow(0 22px 26px rgba(11,11,12,.24))}
-.sticky{width:238px;min-height:196px;padding:34px 26px 26px;color:#26261f;box-shadow:0 24px 40px -22px rgba(11,11,12,.45);border-radius:3px}
-.sticky.dragging{box-shadow:0 34px 48px -24px rgba(11,11,12,.5)}
-.sticky::before{content:"";position:absolute;top:14px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c81e1e 70%);box-shadow:0 3px 6px rgba(11,11,12,.35)}
-.sticky.tape::before{top:-12px;width:92px;height:26px;margin-left:-46px;border-radius:2px;background:rgba(240,238,222,.82);box-shadow:0 2px 5px rgba(11,11,12,.12);transform:rotate(-3deg)}
-.sticky b{display:block;font:700 12px var(--text);letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:12px}
-.sticky strong{display:block;font:800 31px/1.08 var(--display);letter-spacing:-.03em}
-.sticky .hand{display:block;margin-top:14px;font:700 25px/1.1 "Caveat",cursive;opacity:.85}
-.sticky.y{background:#FFF3A6}.sticky.p{background:#FFD3E2}.sticky.l{background:#C9DEFF}.sticky.g{background:#CDEED8}.sticky.w{background:#fff}
-.sticky.hint-note{width:216px;min-height:0;padding:26px 24px 22px;background:#FFF3A6}
-.sticky.hint-note .hand{margin-top:0;font-size:31px}
-.pos-y{right:3.6%;top:11.5%}
-.pos-l{left:45.5%;top:57%}
-.pos-p{right:4%;top:53%}
-.pos-w{left:3.4%;bottom:1.2%}
-.pos-g{left:23.5%;bottom:.8%}
-.pos-hint{right:20%;bottom:4%}
-.chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);font:600 14.5px var(--text);white-space:nowrap;padding:10px 16px;border-radius:99px;box-shadow:0 14px 28px -16px rgba(11,11,12,.4)}
-.chip svg{width:17px;height:17px;flex:none;color:var(--blue)}
-.chip.pin{width:42px;height:42px;padding:0;justify-content:center;background:#FF4D8D;border-radius:50% 50% 50% 5px}
-.chip.pin svg{width:21px;height:21px;color:#fff}
-.swatches{display:inline-flex;gap:6px}
-.swatches i{width:15px;height:15px;border-radius:50%}
-.pos-frame{left:56%;top:13%}
-.pos-pen{left:52%;bottom:16.5%}
-.pos-comp{left:41%;bottom:2.5%}
-.pos-auto{right:7%;top:38.5%}
-.pos-pin{right:1.8%;top:32.5%}
-.pos-swatch{left:56.5%;bottom:3%}
-/* Figma cursor name tags */
+.sticky{width:202px;min-height:158px;padding:30px 22px 22px;color:#26261f;box-shadow:0 20px 34px -22px rgba(11,11,12,.4);border-radius:3px}
+.sticky.dragging{box-shadow:0 30px 42px -24px rgba(11,11,12,.45)}
+.sticky::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c81e1e 70%);box-shadow:0 3px 6px rgba(11,11,12,.35)}
+.sticky.tape::before{top:-11px;width:84px;height:24px;margin-left:-42px;border-radius:2px;background:rgba(240,238,222,.82);box-shadow:0 2px 5px rgba(11,11,12,.12);transform:rotate(-3deg)}
+.sticky b{display:block;font:700 11.5px var(--text);letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:10px}
+.sticky strong{display:block;font:800 27px/1.08 var(--display);letter-spacing:-.03em}
+.sticky .hand{display:block;margin-top:10px;font:700 22px/1.1 "Caveat",cursive;opacity:.85}
+.sticky.y{background:#FFF3A6}.sticky.g{background:#CDEED8}.sticky.w{background:#fff}
+.pos-y{right:56px;top:118px}
+.pos-w{right:56px;top:548px}
+.pos-g{right:264px;top:724px}
+/* Kiran's cursor tag */
 .collab{position:absolute;z-index:15;display:flex;align-items:flex-start;will-change:left,top}
 .collab svg{display:block;width:24px;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(11,11,12,.25));transition:transform .18s}
 .collab .who{margin:20px 0 0 -5px;background:var(--blue);color:#fff;font:600 14px var(--text);padding:5px 13px;border-radius:99px 99px 99px 3px;white-space:nowrap;box-shadow:0 10px 20px -12px rgba(11,11,12,.45)}
-.collab.purple .who{background:#8B7CFF}.collab.pink .who{background:#E93D6E}.collab.yellow .who{background:#FFC531;color:#26261f}
 .collab.clicking svg{transform:scale(.82)}
-.pos-insight{left:44%;top:9.5%}
-.pos-patterns{left:44%;bottom:22%}
-.pos-intent{right:16%;top:44%}
-.pos-kiran{left:64%;top:24%}
+.pos-kiran{left:62%;top:22%}
 .board-hint{position:absolute;right:22px;bottom:20px;z-index:30}
-.board-hint button{font:600 13px var(--text);color:var(--muted);padding:9px 17px;border-radius:99px;background:#fff;box-shadow:0 10px 24px -14px rgba(11,11,12,.4);transition:color .3s}
+.board-hint button{font:600 12.5px var(--text);color:var(--muted);padding:8px 15px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(11,11,12,.08);transition:color .3s}
 .board-hint button:hover{color:var(--blue)}
-@media(max-width:1180px){
-  .sticky{width:205px;min-height:172px;padding:30px 22px 22px}
-  .sticky strong{font-size:26px}
-  .pos-l{left:42%}
-  .anno-start{display:none}
+@media(min-width:821px) and (max-width:1100px){
+  .sticky{width:180px;min-height:142px;padding:26px 20px 18px}
+  .sticky strong{font-size:24px}
+  .pos-y{right:32px;top:104px}
+  .pos-w{right:32px;top:684px}
+  .pos-g{right:248px;top:684px}
 }
-/* Mobile hero: copy first, then a compact two-row board zone reserved by
-   padding-bottom. Every piece is bottom-anchored inside that zone, so no
-   sticky, chip or cursor can cover the headline, subcopy or CTAs at load,
-   whatever the copy height. Secondary pieces are hidden, not shrunk. */
+/* Mobile hero: copy first, then two small stickies in a reserved zone
+   below the CTAs, so nothing covers the headline or buttons at load. */
 @media(max-width:820px){
-  .hero{padding:88px 0 444px;min-height:0}
-  /* copy (and its résumé CTA) stays above draggable stickies so taps land */
+  .hero{padding:88px 0 236px;min-height:0}
   .hero-copy{z-index:7}
   .metaline{flex-wrap:nowrap;white-space:nowrap;max-width:100%;gap:4px 8px;font-size:12px;padding:8px 14px}
   .metaline b{font-size:11px}
@@ -209,25 +181,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .ctas{margin-top:22px;gap:9px}
   .ctas .btn{min-height:50px;padding:13px 20px;font-size:14.5px}
   .ctas .txtlink{margin-left:2px;font-size:14.5px}
-  /* four stickies in two rows, smaller than desktop */
-  .sticky{width:min(190px,calc(50vw - 22px));height:172px;min-height:0;padding:24px 16px 14px}
+  .sticky{width:min(176px,calc(50vw - 22px));height:148px;min-height:0;padding:24px 16px 14px}
   .sticky b{font-size:11px;margin-bottom:7px}
   .sticky strong{font-size:20px;line-height:1.05}
   .sticky .hand{font-size:19px;line-height:1.05;margin-top:7px}
-  .sticky.hint-note{width:min(190px,calc(50vw - 22px));height:auto;padding:20px 16px 16px}
-  .sticky.hint-note .hand{font-size:24px;line-height:1.08}
-  .pos-p{right:auto;left:14px;top:auto;bottom:248px}
-  .pos-l{left:auto;right:14px;top:auto;bottom:248px}
-  .pos-y{right:auto;left:14px;top:auto;bottom:62px}
-  .pos-hint{left:auto;right:14px;top:auto;bottom:62px;margin-left:0}
-  /* secondary pieces off on mobile: white/green stickies, tool chips,
-     comment pin, Insight / Patterns / User Intent cursors, annotation */
-  .pos-w,.pos-g,.pos-pin,.pos-insight,.pos-intent{display:none}
-  .chip.hide-sm,.collab.hide-sm{display:none}
-  .anno-move{display:none}
-  /* the two pieces that stay, shrunk and kept inside the board zone */
-  .pos-swatch{left:auto;right:16px;top:auto;bottom:186px;padding:9px 13px}
-  .pos-kiran{left:auto;right:10px;top:auto;bottom:402px}
+  .pos-y{right:auto;left:14px;top:auto;bottom:64px}
+  .pos-w{left:auto;right:14px;top:auto;bottom:64px}
+  .pos-g{display:none}
+  .pos-kiran{left:auto;right:16px;top:auto;bottom:220px}
   .collab svg{width:20px}
   .collab .who{margin-top:16px;font-size:13px;padding:4px 11px}
   .board-hint{right:16px;bottom:14px}
@@ -740,7 +701,7 @@ body.on-detail .detail{display:block}
 
 <main id="top">
 <!-- ============ HERO ============ -->
-<header class="hero" id="board" aria-label="Kiran, product designer based in Bengaluru with 3+ years of experience. Sticky notes, design-tool chips and cursor tags scattered across this hero are draggable.">
+<header class="hero" id="board" aria-label="Kiran, product designer based in Bengaluru with 3+ years of experience. The sticky notes in this hero are draggable.">
   <div class="wrap hero-copy">
     <p class="metaline fade"><b>01 · Product Designer</b><i class="meta-focus">/</i><span class="meta-focus">3+ years experience</span><i>/</i><span>Bengaluru, <span class="clock" id="clock">—</span></span></p>
     <p class="hello-hand fade" style="--d:150ms">Hello, I&rsquo;m</p>
@@ -757,34 +718,11 @@ body.on-detail .detail{display:block}
     </div>
   </div>
 
-  <p class="anno-hand anno-move" aria-hidden="true">you can move<br>these around<svg viewBox="0 0 64 34"><path d="M6 4 C 22 20, 38 8, 50 24 M42 24 L51 26 L49 16"/></svg></p>
-
   <div class="drag sticky y pos-y" tabindex="0" data-rot="-3" style="--d:80ms;transform:rotate(-3deg)" aria-label="Sticky note: experience, 3+ years designing products. Draggable, use arrow keys to move."><b>Experience</b><strong>3+ years</strong><span class="hand">designing products</span></div>
-  <div class="drag sticky l tape pos-l" tabindex="0" data-rot="2.5" style="--d:140ms;transform:rotate(2.5deg)" aria-label="Sticky note: focus, complex flows made obvious. Draggable, use arrow keys to move."><b>Focus</b><strong>Complex flows</strong><span class="hand">made obvious</span></div>
-  <div class="drag sticky p pos-p" tabindex="0" data-rot="-2" style="--d:200ms;transform:rotate(-2deg)" aria-label="Sticky note: edge case, what if it is cancelled. Draggable, use arrow keys to move."><b>Edge case!</b><strong>What if it&rsquo;s cancelled?</strong><span class="hand">design the unhappy path too</span></div>
   <div class="drag sticky w pos-w" tabindex="0" data-rot="2" style="--d:260ms;transform:rotate(2deg)" aria-label="Sticky note: user insight, tap where they expect. Draggable, use arrow keys to move."><b>User insight</b><strong>Tap where they expect</strong><span class="hand">don&rsquo;t make them hunt</span></div>
   <div class="drag sticky g tape pos-g" tabindex="0" data-rot="-3" style="--d:320ms;transform:rotate(-3deg)" aria-label="Sticky note: ship it, messy to obvious. Draggable, use arrow keys to move."><b>Ship it ✦</b><strong>Messy → obvious</strong><span class="hand">then test it again</span></div>
-  <div class="drag sticky hint-note pos-hint" tabindex="0" data-rot="2" style="--d:380ms;transform:rotate(2deg)" aria-label="Sticky note: yes, you can move everything. Draggable, use arrow keys to move."><span class="hand">Yes, you can move everything!</span></div>
 
-  <div class="drag chip hide-sm pos-frame" tabindex="0" data-rot="-3" style="--d:420ms;transform:rotate(-3deg)" aria-label="Frame tool chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Frame</div>
-  <div class="drag chip hide-sm pos-pen" tabindex="0" data-rot="2" style="--d:460ms;transform:rotate(2deg)" aria-label="Pen tool chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Pen</div>
-  <div class="drag chip hide-sm pos-comp" tabindex="0" data-rot="2" style="--d:500ms;transform:rotate(2deg)" aria-label="Component chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg>Component</div>
-  <div class="drag chip hide-sm pos-auto" tabindex="0" data-rot="-2" style="--d:540ms;transform:rotate(-2deg)" aria-label="Auto layout chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Auto layout</div>
-  <div class="drag chip pin pos-pin" tabindex="0" data-rot="-4" style="--d:580ms;transform:rotate(-4deg)" aria-label="Comment pin. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 011 1v11a1 1 0 01-1 1H9l-5 5V4a1 1 0 011-1z"/></svg></div>
-  <div class="drag chip pos-swatch" tabindex="0" data-rot="-1" style="--d:620ms;transform:rotate(-1deg)" aria-label="Colour swatches. Draggable, use arrow keys to move."><span class="swatches" aria-hidden="true"><i style="background:#1F4BFF"></i><i style="background:#FF4D8D"></i><i style="background:#FFC531"></i><i style="background:#1E8E4E"></i></span></div>
 
-  <div class="drag collab purple pos-insight" tabindex="0" data-rot="0" style="--d:650ms" aria-label="Insight cursor tag. Draggable, use arrow keys to move.">
-    <svg viewBox="0 0 24 24" fill="#8B7CFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
-    <span class="who">Insight</span>
-  </div>
-  <div class="drag collab pink hide-sm pos-patterns" tabindex="0" data-rot="0" style="--d:680ms" aria-label="Patterns cursor tag. Draggable, use arrow keys to move.">
-    <svg viewBox="0 0 24 24" fill="#E93D6E" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
-    <span class="who">Patterns</span>
-  </div>
-  <div class="drag collab yellow pos-intent" tabindex="0" data-rot="0" style="--d:710ms" aria-label="User intent cursor tag. Draggable, use arrow keys to move.">
-    <svg viewBox="0 0 24 24" fill="#FFC531" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
-    <span class="who">User Intent</span>
-  </div>
   <div class="drag collab pos-kiran" id="collab" tabindex="0" data-rot="0" style="--d:680ms" aria-label="Kiran's cursor. Draggable, use arrow keys to move.">
     <svg viewBox="0 0 24 24" fill="#1F4BFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
     <span class="who">Kiran</span>
@@ -1277,8 +1215,8 @@ if (helloBtn && finePointer && !reduced) {
   helloBtn.addEventListener("mouseleave", function(){ helloBtn.style.transform = ""; });
 }
 
-/* hero board: draggable stickies, tool chips and cursor tags across the
-   whole hero; Kiran's cursor wanders when idle */
+/* hero board: three draggable stickies; Kiran's cursor wanders
+   the quiet upper-right when idle */
 (function(){
   var board = document.getElementById("board");
   if (!board) return;
@@ -1288,8 +1226,8 @@ if (helloBtn && finePointer && !reduced) {
       zTop = 20, boardVisible = true;
 
   /* wander state (declared first so dragging can pause / resync it) */
-  var spots = [[64,24],[52,34],[76,44],[58,18],[84,30],[46,26]],
-      spotIdx = 0, cx = 64, cy = 24, tx = 64, ty = 24, pauseUntil = 0, rafId = null;
+  var spots = [[62,22],[78,30],[68,40],[56,32]],
+      spotIdx = 0, cx = 62, cy = 22, tx = 62, ty = 22, pauseUntil = 0, rafId = null;
 
   function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
   function syncWander(el, x, y, bw, bh){
@@ -1364,7 +1302,7 @@ if (helloBtn && finePointer && !reduced) {
       el._dragged = false;
       el.setAttribute("style", el._home);
     });
-    cx = 64; cy = 24; tx = 64; ty = 24; spotIdx = 0;
+    cx = 62; cy = 22; tx = 62; ty = 22; spotIdx = 0;
     pauseUntil = performance.now() + 1200;
   });
 
