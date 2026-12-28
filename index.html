@@ -124,7 +124,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* hero visual styles: one borderless UI card + two sticky notes */
 .play-wrap{position:relative;z-index:3;align-self:center;justify-self:center;width:min(370px,100%);transform:translateY(26px);transition:transform 1.1s var(--ease) .55s}
 .shown .play-wrap{transform:none}
-@media(max-width:999px){.play-wrap{margin-top:44px;width:min(370px,calc(100% - 24px))}}
+@media(max-width:999px){.hero{padding-bottom:56px}.play-wrap{margin-top:44px;width:min(370px,calc(100% - 24px))}}
 .board{position:relative;width:100%;aspect-ratio:370/555;container-type:inline-size;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 /* soft UI card: fill + shadow only, no border, no device frame */
 .ui-card{position:absolute;left:50%;top:13cqw;transform:translateX(-50%);width:80cqw;height:120cqw;background:#fff;border-radius:7cqw;box-shadow:0 36px 70px -34px rgba(11,11,12,.32),0 10px 28px -18px rgba(11,11,12,.18);overflow:hidden;z-index:3;cursor:pointer;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
@@ -149,19 +149,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .p-row small{display:block;font:500 3.6cqw var(--text);color:var(--muted);white-space:nowrap}
 .p-row em{font-style:normal;font:700 4.1cqw var(--text);white-space:nowrap}
 .p-cta{margin-top:auto;background:var(--ink);color:#fff;text-align:center;border-radius:99px;padding:3.6cqw 0;font:600 4.6cqw var(--text)}
-/* two soft sticky notes: fill only */
-.drag{position:absolute;z-index:5;cursor:grab;touch-action:none}
+/* draggable Figma-board pieces: fill only, soft shadow, no frame */
+.drag{position:absolute;z-index:6;cursor:grab;touch-action:none;will-change:transform;transition:box-shadow .25s var(--ease),filter .25s var(--ease)}
 .drag:active{cursor:grabbing}
 .drag:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.sticky{width:27cqw;padding:3.4cqw 3.6cqw 4cqw;font:600 3.55cqw/1.35 var(--text);color:#26261f;box-shadow:0 14px 26px -16px rgba(11,11,12,.4);border-radius:2cqw}
-.sticky b{display:block;font:800 2.5cqw var(--text);letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;margin-bottom:1cqw;opacity:.6}
-.sticky.y{background:#FFE9A8}.sticky.g{background:#CDEED8}
-/* subtle collaborator cursor */
-.collab{position:absolute;left:62%;top:24%;z-index:15;pointer-events:none;will-change:left,top}
-.collab svg{display:block;width:4.8cqw;height:auto;filter:drop-shadow(0 4px 6px rgba(11,11,12,.25));transition:transform .18s}
-.collab .who{position:absolute;left:3.8cqw;top:4.2cqw;background:var(--blue);color:#fff;font:600 3.1cqw var(--text);padding:.9cqw 2.5cqw;border-radius:99px 99px 99px 2px;white-space:nowrap}
+.drag.dragging{filter:drop-shadow(0 18px 22px rgba(11,11,12,.22))}
+.shown .drag{animation:dragIn .7s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes dragIn{from{opacity:0}}
+.sticky{width:26cqw;padding:3.4cqw 3.6cqw 4cqw;font:600 3.55cqw/1.35 var(--text);color:#26261f;box-shadow:0 14px 26px -16px rgba(11,11,12,.4);border-radius:2cqw}
+.sticky.dragging{box-shadow:0 24px 34px -18px rgba(11,11,12,.45)}
+.sticky b{display:block;font:800 2.35cqw var(--text);letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;margin-bottom:1cqw;opacity:.6}
+.sticky.y{background:#FFE9A8}.sticky.p{background:#FFD6E0}.sticky.l{background:#DCE4FF}.sticky.g{background:#CDEED8}
+/* small design-tool chips */
+.chip{display:inline-flex;align-items:center;gap:1.8cqw;background:#fff;color:var(--ink);font:600 3.4cqw var(--text);white-space:nowrap;padding:2.2cqw 3.6cqw;border-radius:99px;box-shadow:0 12px 24px -14px rgba(11,11,12,.35)}
+.chip svg{width:4.2cqw;height:4.2cqw;flex:none;color:var(--blue)}
+.chip.pin{width:9.5cqw;height:9.5cqw;padding:0;justify-content:center;background:#FF4D8D;border-radius:50% 50% 50% 4px}
+.chip.pin svg{width:5cqw;height:5cqw;color:#fff}
+.swatches{display:inline-flex;gap:1.6cqw}
+.swatches i{width:3.6cqw;height:3.6cqw;border-radius:50%}
+/* Figma-style collaborator cursors: arrow + name pill, draggable */
+.collab{position:absolute;z-index:15;display:flex;align-items:flex-start;will-change:left,top}
+.collab svg{display:block;width:5cqw;height:auto;flex:none;filter:drop-shadow(0 4px 6px rgba(11,11,12,.25));transition:transform .18s}
+.collab .who{margin:4.2cqw 0 0 -1cqw;background:var(--blue);color:#fff;font:600 3.1cqw var(--text);padding:.9cqw 2.5cqw;border-radius:99px 99px 99px 2px;white-space:nowrap}
+.collab.user .who{background:#FF4D8D}
 .collab.clicking svg{transform:scale(.82)}
-@media(prefers-reduced-motion:reduce){.ui-card,.screen>*,.collab svg{transition:none}}
+.board-hint{display:flex;justify-content:center;margin-top:16px}
+.board-hint button{font:500 13px var(--text);color:var(--muted);padding:8px 16px;border-radius:99px;background:#fff;box-shadow:0 8px 20px -12px rgba(11,11,12,.35);transition:color .3s}
+.board-hint button:hover{color:var(--blue)}
+@media(max-width:640px){.chip.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){.ui-card,.screen>*,.collab svg{transition:none}.shown .drag{animation:none}}
 
 /* ---------- sections ---------- */
 .sec{padding:clamp(64px,8vw,112px) 0;scroll-margin-top:80px}
@@ -659,7 +675,7 @@ body.on-detail .detail{display:block}
     </div>
 
     <div class="play-wrap" id="playWrap">
-      <div class="board" id="board" aria-label="A tidy interface card with two draggable sticky notes.">
+      <div class="board" id="board" aria-label="A tidy interface card surrounded by draggable sticky notes, design-tool chips and collaborator cursors.">
         <div class="ui-card" id="uiCard">
           <div class="screen" aria-hidden="true">
             <div class="p-hello">Morning, Kiran</div>
@@ -673,14 +689,28 @@ body.on-detail .detail{display:block}
           </div>
         </div>
 
-        <div class="drag sticky y" tabindex="0" data-rot="-4" style="left:0;top:1%;transform:rotate(-4deg)" aria-label="Sticky note: user insight. Draggable, use arrow keys to move."><b>User insight</b>Tap where they expect</div>
-        <div class="drag sticky g" tabindex="0" data-rot="3" style="right:0;top:83%;transform:rotate(3deg)" aria-label="Sticky note: ship it. Draggable, use arrow keys to move."><b>Ship it ✦</b>Messy → obvious</div>
+        <div class="drag sticky y" tabindex="0" data-rot="-4" style="--d:650ms;left:0;top:0;transform:rotate(-4deg)" aria-label="Sticky note: user insight, tap where they expect. Draggable, use arrow keys to move."><b>User insight</b>Tap where they expect</div>
+        <div class="drag sticky p" tabindex="0" data-rot="3" style="--d:730ms;right:0;top:1.5%;transform:rotate(3deg)" aria-label="Sticky note: edge case, what if it is cancelled. Draggable, use arrow keys to move."><b>Edge case!</b>What if it&rsquo;s cancelled?</div>
+        <div class="drag sticky l" tabindex="0" data-rot="2.5" style="--d:810ms;left:0;top:79%;transform:rotate(2.5deg)" aria-label="Sticky note: prototype version 3, test with 5 users. Draggable, use arrow keys to move."><b>Prototype v3</b>Test with 5 users</div>
+        <div class="drag sticky g" tabindex="0" data-rot="-3" style="--d:890ms;right:0;top:85.5%;transform:rotate(-3deg)" aria-label="Sticky note: ship it, messy to obvious. Draggable, use arrow keys to move."><b>Ship it ✦</b>Messy → obvious</div>
 
-        <div class="collab" id="collab" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="#1F4BFF" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
+        <div class="drag chip" tabindex="0" data-rot="-3" style="--d:970ms;left:0;top:31%;transform:rotate(-3deg)" aria-label="Frame tool chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Frame</div>
+        <div class="drag chip hide-sm" tabindex="0" data-rot="2" style="--d:1030ms;right:0;top:30%;transform:rotate(2deg)" aria-label="Pen tool chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l5 9-5 9-5-9z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Pen</div>
+        <div class="drag chip" tabindex="0" data-rot="2" style="--d:1090ms;left:0;top:55%;transform:rotate(2deg)" aria-label="Component chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 9-7 9-7-9z"/></svg>Component</div>
+        <div class="drag chip hide-sm" tabindex="0" data-rot="-2" style="--d:1150ms;right:0;top:54%;transform:rotate(-2deg)" aria-label="Auto layout chip. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Auto layout</div>
+        <div class="drag chip pin" tabindex="0" data-rot="-4" style="--d:1210ms;left:45%;top:.5%;transform:rotate(-4deg)" aria-label="Comment pin. Draggable, use arrow keys to move."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 011 1v11a1 1 0 01-1 1H9l-5 5V4a1 1 0 011-1z"/></svg></div>
+        <div class="drag chip" tabindex="0" data-rot="-1" style="--d:1270ms;left:37%;top:92.5%;transform:rotate(-1deg)" aria-label="Colour swatches. Draggable, use arrow keys to move."><span class="swatches" aria-hidden="true"><i style="background:#1F4BFF"></i><i style="background:#FF4D8D"></i><i style="background:#FFC531"></i><i style="background:#1E8E4E"></i></span></div>
+
+        <div class="drag collab" id="collab" tabindex="0" data-rot="0" style="--d:1350ms;left:60%;top:20%" aria-label="Kiran's cursor. Draggable, use arrow keys to move.">
+          <svg viewBox="0 0 24 24" fill="#1F4BFF" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
           <span class="who">Kiran</span>
         </div>
+        <div class="drag collab user" tabindex="0" data-rot="0" style="--d:1430ms;left:16%;top:66%" aria-label="User cursor. Draggable, use arrow keys to move.">
+          <svg viewBox="0 0 24 24" fill="#FF4D8D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2l14 8-6.5 1.5L9 18z"/></svg>
+          <span class="who">User</span>
+        </div>
       </div>
+      <p class="board-hint"><button type="button" id="boardReset" aria-label="Reset the draggable pieces to their starting places">drag anything ↺</button></p>
     </div>
   </div>
 </header>
@@ -1171,15 +1201,20 @@ if (helloBtn && finePointer && !reduced) {
   helloBtn.addEventListener("mouseleave", function(){ helloBtn.style.transform = ""; });
 }
 
-/* hero visual behaviour: tidy UI card, two draggable stickies,
-   subtle wandering collaborator cursor */
+/* hero visual behaviour: tidy UI card + draggable stickies, tool chips
+   and collaborator cursors; Kiran's cursor wanders when idle */
 (function(){
   var board = document.getElementById("board");
   if (!board) return;
   var card = document.getElementById("uiCard"),
       collab = document.getElementById("collab"),
+      resetBtn = document.getElementById("boardReset"),
       draggables = Array.prototype.slice.call(board.querySelectorAll(".drag")),
-      zTop = 10, boardVisible = true;
+      zTop = 20, boardVisible = true;
+
+  /* wander state (declared first so dragging can pause / resync it) */
+  var spots = [[60,20],[24,36],[64,50],[30,68],[56,38],[18,18],[46,80]],
+      spotIdx = 0, cx = 60, cy = 20, tx = 60, ty = 20, pauseUntil = 0, rafId = null;
 
   /* tap the card: pieces scatter a touch, then settle tidy again */
   var settleTimer = null;
@@ -1190,36 +1225,51 @@ if (helloBtn && finePointer && !reduced) {
     settleTimer = setTimeout(function(){ card.classList.remove("scattered"); }, 380);
   });
 
-  /* --- draggable sticky notes --- */
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+  function syncWander(el, x, y, bw, bh){
+    if (el !== collab) return;
+    cx = bw ? x / bw * 100 : cx; cy = bh ? y / bh * 100 : cy;
+    pauseUntil = performance.now() + 2800;
+  }
+
+  /* --- drag anything: transform-only while moving, commit on release --- */
   draggables.forEach(function(el){
+    el._home = el.getAttribute("style") || "";
     var drag = null;
     el.addEventListener("pointerdown", function(e){
+      if (e.button && e.button > 0) return;
       e.preventDefault(); e.stopPropagation();
       var br = board.getBoundingClientRect(), r = el.getBoundingClientRect();
-      el.style.left = (r.left - br.left) + "px";
-      el.style.top = (r.top - br.top) + "px";
-      el.style.right = "auto";
+      var baseX = r.left - br.left, baseY = r.top - br.top;
+      el.style.left = baseX + "px"; el.style.top = baseY + "px";
+      el.style.right = "auto"; el.style.bottom = "auto";
       el.style.zIndex = ++zTop;
-      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top,
+      el.classList.add("dragging");
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY,
+               baseX: baseX, baseY: baseY, dx: 0, dy: 0,
                bw: br.width, bh: br.height, w: r.width, h: r.height, lastX: e.clientX };
       try { el.setPointerCapture(e.pointerId); } catch(err){}
     });
     el.addEventListener("pointermove", function(e){
       if (!drag || drag.id !== e.pointerId) return;
-      var br = board.getBoundingClientRect();
-      var x = Math.max(0, Math.min(drag.bw - drag.w, e.clientX - br.left - drag.dx));
-      var y = Math.max(0, Math.min(drag.bh - drag.h, e.clientY - br.top - drag.dy));
-      var tilt = Math.max(-7, Math.min(7, (e.clientX - drag.lastX) * .5));
+      drag.dx = clamp(drag.baseX + e.clientX - drag.startX, 0, drag.bw - drag.w) - drag.baseX;
+      drag.dy = clamp(drag.baseY + e.clientY - drag.startY, 0, drag.bh - drag.h) - drag.baseY;
+      var tilt = clamp((e.clientX - drag.lastX) * .5, -7, 7);
       drag.lastX = e.clientX;
-      el.style.left = x + "px"; el.style.top = y + "px";
-      el.style.transform = "rotate(" + ((+el.dataset.rot || 0) + tilt) + "deg) scale(1.03)";
+      /* straighten toward 0 while held, lean with movement, lift a touch */
+      el.style.transform = "translate(" + drag.dx + "px," + drag.dy + "px) rotate(" +
+        ((+el.dataset.rot || 0) * .25 + tilt) + "deg) scale(1.04)";
     });
     function end(e){
       if (!drag || drag.id !== e.pointerId) return;
+      var x = drag.baseX + drag.dx, y = drag.baseY + drag.dy, bw = drag.bw, bh = drag.bh;
       drag = null;
+      el.classList.remove("dragging");
+      el.style.left = x + "px"; el.style.top = y + "px";
       el.style.transition = "transform .35s cubic-bezier(.34,1.56,.64,1)";
       el.style.transform = "rotate(" + (el.dataset.rot || 0) + "deg)";
       setTimeout(function(){ el.style.transition = ""; }, 380);
+      syncWander(el, x, y, bw, bh);
     }
     el.addEventListener("pointerup", end);
     el.addEventListener("pointercancel", end);
@@ -1232,20 +1282,30 @@ if (helloBtn && finePointer && !reduced) {
       else return;
       e.preventDefault();
       var br = board.getBoundingClientRect(), r = el.getBoundingClientRect();
-      el.style.right = "auto";
-      el.style.left = Math.max(0, Math.min(br.width - r.width, r.left - br.left + dx)) + "px";
-      el.style.top = Math.max(0, Math.min(br.height - r.height, r.top - br.top + dy)) + "px";
+      var x = clamp(r.left - br.left + dx, 0, br.width - r.width);
+      var y = clamp(r.top - br.top + dy, 0, br.height - r.height);
+      el.style.right = "auto"; el.style.bottom = "auto";
+      el.style.left = x + "px"; el.style.top = y + "px";
       el.style.zIndex = ++zTop;
+      syncWander(el, x, y, br.width, br.height);
     });
   });
 
-  /* --- Kiran's collaborator cursor drifts around the card --- */
-  var spots = [[62,22],[24,36],[66,54],[30,72],[58,40],[18,20],[46,82]],
-      spotIdx = 0, cx = 62, cy = 22, tx = 62, ty = 22, pauseUntil = 0, rafId = null;
+  /* --- reset every piece to its starting place --- */
+  if (resetBtn) resetBtn.addEventListener("click", function(){
+    draggables.forEach(function(el){
+      el.classList.remove("dragging");
+      el.setAttribute("style", el._home);
+    });
+    cx = 60; cy = 20; tx = 60; ty = 20; spotIdx = 0;
+    pauseUntil = performance.now() + 1200;
+  });
+
+  /* --- Kiran's cursor drifts around the card, pauses while dragged --- */
   function wander(now){
     rafId = null;
     if (!boardVisible || reduced) return;
-    if (now > pauseUntil) {
+    if (now > pauseUntil && !collab.classList.contains("dragging")) {
       cx += (tx - cx) * .02; cy += (ty - cy) * .02;
       collab.style.left = cx + "%"; collab.style.top = cy + "%";
       if (Math.abs(tx - cx) < .6 && Math.abs(ty - cy) < .6) {
